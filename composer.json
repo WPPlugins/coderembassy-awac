@@ -1,0 +1,21 @@
+{
+  "name": "coderembassy/coderembassy-awac",
+  "description": "Accessibility auditing and remediation support for WooCommerce.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=7.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "CoderEmbassy\\AWAC\\": "src/"
+    },
+    "files": [
+      "src/functions.php"
+    ]
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}
