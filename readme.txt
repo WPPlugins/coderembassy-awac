@@ -4,7 +4,7 @@ Tags: woocommerce, accessibility, wcag, audit, a11y
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 WC requires at least: 8.3
 WC tested up to: 10.9
@@ -75,6 +75,9 @@ No. The runner uses isolated session handling and does not submit a real order
 or capture payment-iframe content.
 
 == Changelog ==
+
+= 1.0.1 =
+* Update accessibility audit section.
 
 = 1.0.0 =
 * Initial release.
