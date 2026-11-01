@@ -56,6 +56,12 @@ const contrastRatio = ( foreground, background ) => {
 };
 
 describe( 'AWAC theme color contract', () => {
+	it( 'hides foreign WordPress notices only on the AWAC screen', () => {
+		expect( stylesheet ).toMatch(
+			/body\.ceaw-admin-screen #wpbody-content > \.notice:not\(\.ceaw-admin-notice\),[\s\S]+body\.ceaw-admin-screen \.ceaw-app \.e-notice:not\(\.ceaw-admin-notice\)\s*\{[\s\S]*?display:\s*none\s*!important;/
+		);
+	} );
+
 	it.each( [
 		[ 'light', '.ceaw-app' ],
 		[ 'dark', '.ceaw-app[data-theme="dark"]' ],

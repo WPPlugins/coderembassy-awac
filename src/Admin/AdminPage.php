@@ -28,6 +28,7 @@ final class AdminPage {
 	public static function register() {
 		add_action( 'admin_menu', array( self::class, 'add_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue_assets' ) );
+		add_filter( 'admin_body_class', array( self::class, 'filter_admin_body_class' ) );
 	}
 
 	/**
@@ -56,6 +57,22 @@ final class AdminPage {
 		echo '<div id="ceaw-app" class="ceaw-app">';
 		echo '<p>' . esc_html__( 'Loading CoderEmbassy AWAC...', 'coderembassy-awac' ) . '</p>';
 		echo '</div></div>';
+	}
+
+	/**
+	 * Mark the shared AWAC workspace so unrelated admin notices can be scoped out.
+	 *
+	 * @param string $classes Existing admin body classes.
+	 * @return string
+	 */
+	public static function filter_admin_body_class( $classes ) {
+		$screen = get_current_screen();
+
+		if ( $screen && self::$hook_suffix === $screen->id ) {
+			return trim( $classes . ' ceaw-admin-screen' );
+		}
+
+		return $classes;
 	}
 
 	/**
@@ -149,7 +166,7 @@ final class AdminPage {
 	 * @return void
 	 */
 	public static function render_missing_assets_notice() {
-		echo '<div class="notice notice-error"><p>';
+		echo '<div class="notice notice-error ceaw-admin-notice"><p>';
 		echo esc_html__( 'CoderEmbassy AWAC admin assets are missing. Run the production build or install a packaged release.', 'coderembassy-awac' );
 		echo '</p></div>';
 	}

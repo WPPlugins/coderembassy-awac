@@ -156,7 +156,6 @@ final class EvidenceRetention {
 		$issues = $tables[2];
 		$events = $tables[3];
 		$notes  = $tables[4];
-		$fixes  = $tables[5];
 
 		if ( false === $wpdb->query( 'START TRANSACTION' ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Begin the plugin-owned retention transaction.
 			throw new RuntimeException( 'Unable to start the AWAC evidence-retention transaction.' );
@@ -202,7 +201,7 @@ final class EvidenceRetention {
 			self::delete_for_ids( $runs, 'id', $run_ids );
 
 			foreach ( array_values( array_filter( array_map( 'absint', $issue_ids ) ) ) as $issue_id ) {
-				self::reconcile_issue( $issue_id, $issues, $events, $pages, $notes, $fixes );
+				self::reconcile_issue( $issue_id, $issues, $events, $pages, $notes );
 			}
 
 			if ( false === $wpdb->query( 'COMMIT' ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Commit the plugin-owned retention transaction.
@@ -224,11 +223,10 @@ final class EvidenceRetention {
 	 * @param string $events   Occurrences table.
 	 * @param string $pages    Pages table.
 	 * @param string $notes    Dismissals table.
-	 * @param string $fixes    Fixes table.
 	 * @return void
 	 * @throws RuntimeException When a database operation fails.
 	 */
-	private static function reconcile_issue( $issue_id, $issues, $events, $pages, $notes, $fixes ) {
+	private static function reconcile_issue( $issue_id, $issues, $events, $pages, $notes ) {
 		global $wpdb;
 
 		$latest = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Canonical evidence is rebuilt from retained plugin-owned records.
@@ -247,7 +245,9 @@ final class EvidenceRetention {
 
 		if ( empty( $latest ) ) {
 			self::delete_for_ids( $notes, 'issue_id', array( $issue_id ) );
-			self::delete_for_ids( $fixes, 'issue_id', array( $issue_id ) );
+			// Fix records are remediation history, not scan evidence. They include
+			// the before-state required by separately packaged add-ons to reverse
+			// an applied change, so retention cleanup must never remove them.
 			self::delete_for_ids( $issues, 'id', array( $issue_id ) );
 			return;
 		}

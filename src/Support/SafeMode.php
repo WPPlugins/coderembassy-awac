@@ -32,7 +32,7 @@ final class SafeMode {
 			return;
 		}
 
-		echo '<div class="notice notice-warning"><p>';
+		echo '<div class="notice notice-warning ceaw-admin-notice"><p>';
 		echo esc_html__( 'CoderEmbassy AWAC safe mode is active. All remediation features are inert; auditing and reports remain available.', 'coderembassy-awac' );
 		echo '</p></div>';
 	}

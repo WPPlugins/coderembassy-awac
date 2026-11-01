@@ -98,7 +98,7 @@ final class Plugin {
 					return;
 				}
 
-				echo '<div class="notice notice-error"><p>';
+				echo '<div class="notice notice-error ceaw-admin-notice"><p>';
 				echo esc_html__( 'CoderEmbassy AWAC requires WooCommerce to be installed and active.', 'coderembassy-awac' );
 				echo '</p></div>';
 			}

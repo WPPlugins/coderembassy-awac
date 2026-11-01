@@ -55,7 +55,7 @@ final class Migrator {
 			return;
 		}
 
-		echo '<div class="notice notice-error"><p>';
+		echo '<div class="notice notice-error ceaw-admin-notice"><p>';
 		echo esc_html__( 'CoderEmbassy AWAC could not finish its database setup. Auditing and remediation are unavailable until the database error is resolved.', 'coderembassy-awac' );
 		echo '</p></div>';
 	}

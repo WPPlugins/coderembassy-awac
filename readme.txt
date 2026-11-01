@@ -4,7 +4,7 @@ Tags: woocommerce, accessibility, wcag, audit, a11y
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires Plugins: woocommerce
 WC requires at least: 8.3
 WC tested up to: 10.9
@@ -54,6 +54,8 @@ Scan evidence is retained locally according to the configured retention period.
 AWAC checks daily through WordPress cron and deletes expired scan runs, pages,
 occurrences, and canonical issue evidence that no longer has a retained
 occurrence. Cleanup runs when WordPress cron is triggered by site traffic.
+Reversible remediation history is preserved because its recorded before-state
+may still be required to undo an applied change.
 Uninstall retains evidence unless the site owner explicitly enables permanent
 removal in `wp-config.php`.
 
@@ -76,8 +78,11 @@ or capture payment-iframe content.
 
 == Changelog ==
 
+= 1.0.2 =
+* modified admin aria.
+
 = 1.0.1 =
-* Update accessibility audit section.
+* Preserves reversible remediation history when expired scan evidence is removed.
 
 = 1.0.0 =
 * Initial release.
