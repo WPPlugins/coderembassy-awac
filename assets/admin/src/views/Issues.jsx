@@ -19,6 +19,18 @@ const formatDate = ( value ) => {
 	return Number.isNaN( date.getTime() ) ? value : date.toLocaleString();
 };
 
+const readableExcerpt = ( value ) => {
+	if ( typeof value !== 'string' || ! /^\s*&(?:amp;)?lt;/i.test( value ) ) return value;
+	const decoder = document.createElement( 'textarea' );
+	decoder.innerHTML = value;
+	let decoded = decoder.value;
+	if ( /^\s*&lt;/i.test( decoded ) ) {
+		decoder.innerHTML = decoded;
+		decoded = decoder.value;
+	}
+	return decoded;
+};
+
 function IssueCard( { issue, onChanged } ) {
 	const [ note, setNote ] = useState( '' );
 	const [ dismissing, setDismissing ] = useState( false );
@@ -65,7 +77,7 @@ function IssueCard( { issue, onChanged } ) {
 			<p className="ceaw-issue-summary">{ issue.failure_summary || __( 'No failure summary was supplied.', 'coderembassy-awac' ) }</p>
 			<div className="ceaw-issue-meta"><span>{ sprintf( __( 'Page: %s', 'coderembassy-awac' ), issue.page_type || __( 'Other', 'coderembassy-awac' ) ) }</span><span>{ sprintf( __( 'Profile: %s', 'coderembassy-awac' ), issue.profile || __( 'Unknown', 'coderembassy-awac' ) ) }</span><span>{ sprintf( __( 'Last seen: %s', 'coderembassy-awac' ), formatDate( issue.last_seen_at ) ) }</span></div>
 			{ issue.page_url && <p className="ceaw-issue-url"><a href={ issue.page_url } target="_blank" rel="noreferrer">{ issue.page_url }</a></p> }
-			<details className="ceaw-issue-evidence"><summary>{ __( 'View redacted evidence', 'coderembassy-awac' ) }</summary><p><strong>{ __( 'Selector', 'coderembassy-awac' ) }</strong> <code>{ issue.selector || __( 'Not supplied', 'coderembassy-awac' ) }</code></p><pre>{ issue.html_excerpt || __( 'No HTML excerpt was stored.', 'coderembassy-awac' ) }</pre><p>{ issue.wcag_tags?.join( ', ' ) }</p></details>
+			<details className="ceaw-issue-evidence"><summary>{ __( 'View redacted evidence', 'coderembassy-awac' ) }</summary><p><strong>{ __( 'Selector', 'coderembassy-awac' ) }</strong> <code>{ issue.selector || __( 'Not supplied', 'coderembassy-awac' ) }</code></p><pre>{ readableExcerpt( issue.html_excerpt ) || __( 'No HTML excerpt was stored.', 'coderembassy-awac' ) }</pre><p>{ issue.wcag_tags?.join( ', ' ) }</p></details>
 			<div className="ceaw-issue-card__actions">
 				{ isDismissed ? <button type="button" className="ceaw-button" onClick={ reinstate } disabled={ busy }><RotateCcw size={ 16 } aria-hidden="true" />{ __( 'Reinstate', 'coderembassy-awac' ) }</button> : <button type="button" className="ceaw-button" onClick={ () => setDismissing( current => ! current ) } disabled={ busy }>{ __( 'Dismiss with note', 'coderembassy-awac' ) }</button> }
 				{ message && <span className="ceaw-form__status" role="status">{ message }</span> }

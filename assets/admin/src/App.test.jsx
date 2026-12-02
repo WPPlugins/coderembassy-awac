@@ -80,6 +80,33 @@ describe( 'AWAC admin shell', () => {
 		expect( screen.getByRole( 'heading', { name: 'Dashboard', level: 1 } ) ).toBeInTheDocument();
 	} );
 
+	it( 'refreshes Dashboard counts when returning from Audit without a page reload', async () => {
+		let scans = 7;
+		let barriers = 28;
+		window.fetch = jest.fn( ( url ) => {
+			if ( url.endsWith( '/settings' ) ) return Promise.resolve( response( { settings: { retention_days: 365, default_viewport: 'desktop', safe_product_id: 0 } } ) );
+			if ( url.includes( '/scan-runs?' ) ) return Promise.resolve( response( { items: [], total: scans } ) );
+			if ( url.endsWith( '/runner/safe-products' ) ) return Promise.resolve( response( { items: [] } ) );
+			if ( url.endsWith( '/issues/summary' ) ) return Promise.resolve( response( { open_issues: barriers } ) );
+			return Promise.resolve( response( { items: [] } ) );
+		} );
+
+		render( <App boot={ { siteUrl: 'https://shop.example/', siteOrigin: 'https://shop.example' } } /> );
+		const summary = await screen.findByRole( 'group', { name: 'Audit readiness' } );
+		await waitFor( () => expect( summary ).toHaveTextContent( '28' ) );
+
+		window.location.hash = '#/audit';
+		fireEvent( window, new Event( 'hashchange' ) );
+		await screen.findByRole( 'heading', { name: 'Prepare an accessibility audit' } );
+		scans = 13;
+		barriers = 46;
+		window.location.hash = '#/dashboard';
+		fireEvent( window, new Event( 'hashchange' ) );
+
+		await waitFor( () => expect( screen.getByRole( 'group', { name: 'Audit readiness' } ) ).toHaveTextContent( '46' ) );
+		expect( screen.getByRole( 'group', { name: 'Audit readiness' } ) ).toHaveTextContent( '13' );
+	} );
+
 	it( 'uses the supplied light and dark logos with the appearance toggle', async () => {
 		const { container } = render( <App boot={ { version: '0.2.0', logoLight: '/logo-light.png', logoDark: '/logo-dark.png' } } /> );
 		await screen.findByText( 'No scan runs yet' );
@@ -94,12 +121,12 @@ describe( 'AWAC admin shell', () => {
 		expect( await axe( container ) ).toHaveNoViolations();
 	} );
 
-	it( 'renders the Phase 4 initial scanning workspace', async () => {
+	it( 'renders the initial scanning workspace', async () => {
 		window.location.hash = '#/audit';
 		const { container } = render( <App boot={ { version: '0.3.0', siteUrl: 'https://shop.example/', siteOrigin: 'https://shop.example' } } /> );
 
 		await screen.findByRole( 'heading', { name: 'Prepare an accessibility audit' } );
-		expect( screen.getByText( 'Phase 4 stores an initial accessibility scan for each runner page' ) ).toBeInTheDocument();
+		expect( screen.getByText( 'AWAC stores an initial accessibility scan for each page you audit' ) ).toBeInTheDocument();
 		expect( screen.getByRole( 'button', { name: 'Create private runner link' } ) ).toBeInTheDocument();
 		expect( screen.getByRole( 'button', { name: 'Test admin preview connection' } ) ).toBeInTheDocument();
 		expect( screen.getByText( /AWAC runs bundled axe checks and WooCommerce-aware static rules locally/ ) ).toBeInTheDocument();

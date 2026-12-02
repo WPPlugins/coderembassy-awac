@@ -3,7 +3,7 @@
  * Plugin Name:       CoderEmbassy AWAC — Accessibility for WooCommerce
  * Plugin URI:        https://github.com/salehST/coderembassy-awac
  * Description:       Audits WooCommerce shopping journeys for accessibility issues and records local evidence for human review.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CEAW_VERSION', '1.0.2' );
+define( 'CEAW_VERSION', '1.0.3' );
 define( 'CEAW_DB_VERSION', '1.0.0' );
 define( 'CEAW_AXE_VERSION', '4.11.4' );
 define( 'CEAW_RULESET_VERSION', '1.0.0' );

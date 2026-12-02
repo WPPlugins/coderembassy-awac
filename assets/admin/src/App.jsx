@@ -43,25 +43,44 @@ export default function App( { boot } ) {
 	const [ mobileOpen, setMobileOpen ] = useState( false );
 	const [ routeAnnouncement, setRouteAnnouncement ] = useState( '' );
 	const initialRoute = useRef( true );
+	const dashboardRouteInitialized = useRef( false );
+	const loadSequence = useRef( 0 );
 
 	const load = useCallback( async () => {
+		const sequence = ++loadSequence.current;
 		setLoading( true );
 		setError( '' );
 		try {
 			const [ settingsResponse, runsResponse, productsResponse, issueSummaryResponse ] = await Promise.all( [ fetchSettings(), fetchScanRuns(), fetchSafeProducts(), fetchIssueSummary() ] );
+			if ( sequence !== loadSequence.current ) return;
 			setSettingsPayload( settingsResponse );
 			setRuns( Array.isArray( runsResponse.items ) ? runsResponse.items : [] );
 			setRunTotal( Number.isInteger( runsResponse.total ) ? runsResponse.total : 0 );
 			setSafeProducts( Array.isArray( productsResponse.items ) ? productsResponse.items : [] );
 			setIssueSummary( issueSummaryResponse || null );
 		} catch ( requestError ) {
-			setError( friendlyError( requestError ) );
+			if ( sequence === loadSequence.current ) setError( friendlyError( requestError ) );
 		} finally {
-			setLoading( false );
+			if ( sequence === loadSequence.current ) setLoading( false );
 		}
 	}, [] );
 
 	useEffect( () => { load(); }, [ load ] );
+	useEffect( () => {
+		if ( ! dashboardRouteInitialized.current ) {
+			dashboardRouteInitialized.current = true;
+			return;
+		}
+		if ( route === 'dashboard' ) load();
+	}, [ route, load ] );
+	useEffect( () => {
+		if ( route !== 'dashboard' ) return undefined;
+		const refreshWhenVisible = () => {
+			if ( document.visibilityState === 'visible' ) load();
+		};
+		document.addEventListener( 'visibilitychange', refreshWhenVisible );
+		return () => document.removeEventListener( 'visibilitychange', refreshWhenVisible );
+	}, [ route, load ] );
 	useEffect( () => {
 		const onHashChange = () => setRoute( readRoute() );
 		window.addEventListener( 'hashchange', onHashChange );

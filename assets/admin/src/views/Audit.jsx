@@ -109,7 +109,7 @@ export default function Audit( { boot, settings } ) {
 		<section aria-labelledby="ceaw-audit-heading">
 			<div className="ceaw-section-heading"><div><p className="ceaw-kicker">{ __( 'Runner connections', 'coderembassy-awac' ) }</p><h2 id="ceaw-audit-heading">{ __( 'Prepare an accessibility audit', 'coderembassy-awac' ) }</h2></div></div>
 
-			<div className="ceaw-notice ceaw-notice--info"><Info size={ 19 } aria-hidden="true" /><div><strong>{ __( 'Phase 4 stores an initial accessibility scan for each runner page', 'coderembassy-awac' ) }</strong><p>{ __( 'AWAC runs bundled axe checks and WooCommerce-aware static rules locally, then stores redacted evidence with the runner profile and viewport.', 'coderembassy-awac' ) }</p></div></div>
+			<div className="ceaw-notice ceaw-notice--info"><Info size={ 19 } aria-hidden="true" /><div><strong>{ __( 'AWAC stores an initial accessibility scan for each page you audit', 'coderembassy-awac' ) }</strong><p>{ __( 'AWAC runs bundled axe checks and WooCommerce-aware static rules locally, then stores redacted evidence with the runner profile and viewport.', 'coderembassy-awac' ) }</p></div></div>
 
 			<div className="ceaw-card ceaw-initial-pages" aria-labelledby="ceaw-initial-pages-heading">
 				<div className="ceaw-panel-heading"><div><ShieldCheck size={ 18 } aria-hidden="true" /><h2 id="ceaw-initial-pages-heading">{ __( 'Initial page set', 'coderembassy-awac' ) }</h2></div><span>{ initialPages.length }</span></div>
