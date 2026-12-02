@@ -13,6 +13,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Find accessibility problems in your WooCommerce store. Local scans, saved evidence and manual checks. No overlay, no data sent out.
 
+
+
 == Description ==
 
 **AWAC helps you find and track accessibility barriers in your WooCommerce store, so you can fix them.**
@@ -38,6 +40,7 @@ https://www.youtube.com/watch?v=aCS0jox9mhY
 * **Accessible admin.** Keyboard navigation, focus management, dark mode and semantic reports.
 * **Safe by design.** A safe-mode boundary for remediation features. Scan links are short-lived and same-site.
 
+
 = Pro =
 
 * **Targeted Fixes** - Preview a dry-run, approve it, apply it, and revert one fix or all fixes for an issue. Unknown or unsupported markup fails closed instead of guessing.
@@ -46,6 +49,7 @@ https://www.youtube.com/watch?v=aCS0jox9mhY
 * **Change Watch** - Eligible content changes queue same-origin re-scans. An administrator starts each scan, so nothing runs unattended. Critical findings can trigger an email alert.
 * **Evidence Exports** - Download findings, human reviews and fix history as JSON or CSV, grouped by EN 301 549 where it applies. The printable semantic report stays in the free plugin.
 * **Local-first by Design** - Scan content and findings stay in your WordPress database. Safe Mode keeps remediation inert whenever you need it to be.
+
 
 = Privacy =
 
